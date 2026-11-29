@@ -1,0 +1,15 @@
+services:
+  riscv-os:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    container_name: riscv_os_container
+    tty: true
+    stdin_open: true
+    privileged: true
+    ports:
+      - "5900:5900" # VNC 用のポート
+    volumes:
+      - ./hinaos_c:/work/hinaos_c
+      - ./hinaos_rust:/work/hinaos_rust
+      - /wasabios:/work/wasabios
