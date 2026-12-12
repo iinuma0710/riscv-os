@@ -41,9 +41,15 @@ $ sudo chmod 666 /var/run/docker.sock
 ```
 
 ### Docker イメージのビルドとコンテナの立ち上げ
-以下のコマンドを実行します。
+以下のコマンドでコンテナを立ち上げます。
 
 ```bash
 $ docker compose build
 $ docker compose up -d
+```
+
+コンテナ内で作業するときは、以下のコマンドを実行します。
+
+```bash
+$ docker compose exec riscv-os /bin/bash
 ```
