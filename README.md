@@ -9,7 +9,7 @@
   - Rust で x86_64 アーキテクチャに対応した WasabiOS を実装する書籍
   - GitHub: [https://github.com/hikalium/wasabi](https://github.com/hikalium/wasabi)
 - 木村優之 (2022)『[作って学ぶコンピュータアーキテクチャ LLVM と RISC-V による低レイヤプログラミングの基礎](https://gihyo.jp/book/2022/978-4-297-12914-9)』 技術評論社
-  - Rust で x86_64 アーキテクチャに対応した WasabiOS を実装する書籍
+  - LLVM のバックエンドを実装しながら ISA や定例やプログラミングの仕組みを学ぶ書籍
   - GitHub: [https://github.com/msyksphinz-self/support_ca_llvm_book](https://github.com/msyksphinz-self/support_ca_llvm_book)
 - Russ Cox, Frans Kaashoek, Robert Morris (2026)『[xv6: a simple, Unix-like teaching operating system](https://mit-pdos.github.io/xv6-riscv-book/book.pdf)』MIT
   - UNIX 互換の RISC-V 向けの OS を実装する MIT の教材
@@ -52,4 +52,18 @@ $ docker compose up -d
 
 ```bash
 $ docker compose exec riscv-os /bin/bash
+```
+
+### QEMU の GUI 接続
+コンテナの 5900 番ポートを開けて VNC で GUI 接続できるようにしています。
+ホスト PC 側に VNC クライアント (TigerVNC Viewer) をインストールしておきます。
+
+```bash
+$ sudo apt update && sudo apt install -y tigervnc-viewer
+```
+
+GUI への接続は以下のコマンドで行います。
+
+```bash
+$ vncviewer localhost:5900
 ```
